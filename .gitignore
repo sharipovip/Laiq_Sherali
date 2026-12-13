@@ -1,0 +1,17 @@
+# Android
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.gradle/
+build/
+app/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# signing — never commit
+release.jks
