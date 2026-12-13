@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Loiq Sherali</string>
+    <string name="share_poem">Поделиться стихотворением</string>
+    <string name="no_browser">Браузер не найден</string>
+</resources>
