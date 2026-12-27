@@ -24,10 +24,18 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Gradle wrapper (first run only)
         run: |
-          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.9 --distribution-type bin; fi
+          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.13 --distribution-type bin; fi
           chmod +x gradlew
+
+      - name: Install Android SDK platform 36
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" || true
 
       - name: Build assets from web/ (if sources are present)
         run: |

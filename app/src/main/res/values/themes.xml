@@ -6,4 +6,17 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/paper</item>
     </style>
+
+    <!-- Launch splash (Android 12+ system splash + pre-12 windowBackground fallback).
+         After the splash, postSplashScreenTheme switches to the real app theme. -->
+    <style name="Theme.Loiq.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/emerald</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+        <item name="windowSplashScreenAnimationDuration">600</item>
+        <item name="postSplashScreenTheme">@style/Theme.Loiq</item>
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

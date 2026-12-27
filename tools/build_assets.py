@@ -40,8 +40,10 @@ def main():
     imgs = {'hero': '.paint.heroArt', 'poetbook': '.b13 .coverArt', 'motherbook': '.b3 .coverArt,.paint.momArt',
             'lovebook': '.b11 .coverArt', 'homeland': '.b1 .coverArt,.paint.homeArt', 'tarona': '.b12 .coverArt',
             'endure': '.b4 .coverArt', 'days': '.b5 .coverArt', 'paths': '.b6 .coverArt', 'timebook': '.b2 .coverArt',
-            'valley': '.poetBanner,.landscape,.wall', 'paper': '.papergrain,.b7 .coverArt,.b8 .coverArt,.b9 .coverArt'}
-    rep['IMAGES'] = '\n'.join(s + '{background-image:url(' + data(CO / (n + ('.jpg' if n == 'paper' else '.webp'))) + ')}' for n, s in imgs.items())
+            'valley': '.poetBanner,.landscape,.wall', 'paper': '.papergrain,.b7 .coverArt,.b8 .coverArt,.b9 .coverArt',
+            'splashface': '.splashFace'}
+    files = {'paper': 'paper.jpg', 'splashface': 'photo19.webp'}
+    rep['IMAGES'] = '\n'.join(s + '{background-image:url(' + data(CO / files.get(n, n + '.webp')) + ')}' for n, s in imgs.items())
     rep['CSS'] = read(WEB / 'style.css')
     rep['JS'] = read(WEB / 'app.js')
     rep['JS2'] = read(WEB / 'backbridge.js')

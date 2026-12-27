@@ -571,4 +571,8 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>{if(route.name==='home')slide(route.slide||0,true);scrollWatch()});
 window.addEventListener('pagehide',()=>{currentSnapshot();audio.pause()});
 initAppearance();tick();setInterval(tick,30000);render(false,false);
+/* Splash screen: fade out once the first screen is rendered (safety timeout too). */
+const hideSplash=()=>{const s=document.getElementById('splash');if(!s||s.classList.contains('hide'))return;s.classList.add('hide');setTimeout(()=>s.remove(),700)};
+requestAnimationFrame(()=>setTimeout(hideSplash,450));
+setTimeout(hideSplash,4000);
 })();

@@ -19,8 +19,9 @@ android {
         applicationId = "tj.loiq.sherali"
         minSdk = 26
         targetSdk = 36
-        versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1)
-        versionName = System.getenv("RELEASE_VERSION")?.removePrefix("v") ?: "1.0.0"
+        // CI increments the code on every run; 2 is the first local update build.
+        versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 2)
+        versionName = System.getenv("RELEASE_VERSION")?.removePrefix("v") ?: "1.1.0"
         resourceConfigurations += listOf("tg", "ru", "en")
     }
 
@@ -54,4 +55,5 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-ktx:1.9.3")
+    implementation("androidx.core:core-splashscreen:1.0.1")
 }
